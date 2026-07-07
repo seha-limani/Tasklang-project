@@ -1,0 +1,16 @@
+# Test 5: Weekly schedules on different days
+
+TASK weeklyBackup {
+    RUN "full_backup.sh"
+    EVERY WEEK ON SUNDAY AT 00:00
+}
+
+TASK midweekCheck {
+    RUN "health_check.sh"
+    EVERY WEEK ON WEDNESDAY AT 12:00
+}
+
+TASK fridayReport {
+    RUN "weekly_report.py"
+    EVERY WEEK ON FRIDAY AT 17:00
+}

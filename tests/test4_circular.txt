@@ -1,0 +1,18 @@
+# Test 4: Circular dependency detection
+# taskA depends on taskB, taskB depends on taskC, taskC depends on taskA
+# This creates a cycle: A -> B -> C -> A
+
+TASK taskA {
+    RUN "script_a.sh"
+    AFTER taskC
+}
+
+TASK taskB {
+    RUN "script_b.sh"
+    AFTER taskA
+}
+
+TASK taskC {
+    RUN "script_c.sh"
+    AFTER taskB
+}

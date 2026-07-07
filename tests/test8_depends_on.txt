@@ -1,0 +1,18 @@
+# Test 8: DEPENDS ON alternative dependency syntax
+
+TASK buildApp {
+    RUN "build.sh"
+    EVERY DAY AT 04:00
+}
+
+TASK runTests {
+    RUN "tests.sh"
+    DEPENDS ON buildApp
+    IF success
+}
+
+TASK deployApp {
+    RUN "deploy.sh"
+    DEPENDS ON runTests
+    IF success
+}

@@ -1,0 +1,40 @@
+=== TaskLang++ – Build & Run Instructions ===
+
+# Compiler and tools
+CC = gcc
+LEX = flex
+YACC = bison
+
+1.Build:                                                                                         
+    Generate parser using Bison:
+          bison -d parser.y
+          
+    Generate lexer using Flex:
+               flex lexer.l
+               
+    Compile using GCC:
+               gcc lex.yy.c parser.tab.c -o tasklang -lfl
+   
+2. Run a single file:
+   ./tasklang tests/test1_daily.txt
+
+3. Clean:
+   make clean
+
+Test files:
+  tests/test1_daily.txt         – simple daily task (VALID)
+  tests/test2_workflow.txt      – multi-step workflow (VALID)
+  tests/test3_dependencies.txt  – chained dependencies (VALID)
+  tests/test4_circular.txt      – circular dep detection (VALID)
+  tests/test5_weekly.txt        – weekly schedules (VALID)
+  tests/test8_depends_on.txt    – DEPENDS ON syntax (VALID)
+  tests/sample.txt              - sample task(VALID)
+   
+  tests/test6_invalid_no_run.txt – missing RUN (INVALID)
+  tests/test7_invalid_syntax.txt – bad syntax (INVALID)
+
+
+
+               
+               
+               

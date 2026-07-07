@@ -1,0 +1,10 @@
+TASK task1 {
+    RUN "script.sh"
+    EVERY DAY AT 10:00
+}
+
+TASK task2 {
+    RUN "backup.sh"
+    AFTER task1
+    IF SUCCESS
+}

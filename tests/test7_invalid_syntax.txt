@@ -1,0 +1,7 @@
+# Test 7: INVALID - multiple syntax errors
+
+TASK broken {
+    RUN                   # missing string after RUN
+    EVERY AT 05:00        # missing DAY or WEEK
+    IF                    # missing condition value
+}

@@ -1,0 +1,29 @@
+# Test 3: Multiple tasks with chained dependencies
+
+TASK fetchData {
+    RUN "fetch.sh"
+    EVERY DAY AT 01:00
+}
+
+TASK processData {
+    RUN "process.py"
+    AFTER fetchData
+    IF success
+}
+
+TASK generateReport {
+    RUN "report.py"
+    AFTER processData
+    IF success
+}
+
+TASK sendEmail {
+    RUN "mailer.sh"
+    AFTER generateReport
+    IF success
+}
+
+TASK archiveLogs {
+    RUN "archive.sh"
+    EVERY DAY AT 23:00
+}

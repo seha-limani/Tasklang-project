@@ -1,0 +1,6 @@
+# Test 6: INVALID - task has no RUN statement
+# This should trigger a parse error because task_body needs a run_stmt
+
+TASK badTask {
+    EVERY DAY AT 08:00
+}
